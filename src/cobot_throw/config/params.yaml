@@ -1,0 +1,25 @@
+# Parameters for cobot_throw nodes. Values marked MEASURE/CALIBRATE are
+# placeholders: replace them with numbers from your own experiments.
+cobot_driver:
+  ros__parameters:
+    port: /dev/rfcomm0        # Bluetooth (rfcomm bind). USB: /dev/ttyUSB0 or /dev/ttyACM0
+    baud: 115200
+    dry_run: false            # true = no hardware, for testing the ROS graph
+    publish_hz: 10.0
+    default_speed: 30         # percent, start low
+    max_speed: 60             # safety clamp; raise gradually during experiments
+    gripper_speed: 70
+
+throw_node:
+  ros__parameters:
+    release_xyz: [0.12, 0.0, 0.20]   # metres, robot base frame
+    box_top_z: 0.0                   # height of the box opening in the base frame
+    qd_max_deg_s: 150.0              # MEASURE: fastest safe joint speed
+    deg_s_at_100pct: 150.0           # MEASURE: peak joint deg/s when speed=100
+    release_latency_s: 0.0           # CALIBRATE: command -> gripper actually opens
+    payload_kg: 0.05
+    fixed_theta_deg: -1.0            # <0 = choose the minimum-speed angle
+
+vision_node:
+  ros__parameters:
+    min_area_px: 400
